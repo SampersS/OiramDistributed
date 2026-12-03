@@ -2,7 +2,7 @@ import pickle
 import gymnasium as gym
 import numpy as np
 import redis
-from common import Q_TABLE_SHAPE, discretize_state, q_from_bytes
+from common import Q_TABLE_SHAPE, Q_KEY, discretize_state, q_from_bytes
 
 PI_ONE_IP = "localhost"  # e.g. "192.168.137.218"
 
@@ -10,13 +10,12 @@ r = redis.Redis(host=PI_ONE_IP, port=6379, decode_responses=False)
 env = gym.make("CartPole-v1")
 
 EPS_START, EPS_MIN, EPS_DECAY_EPISODES = 1.0, 0.05, 2000
-N_EPISODES = 100
+N_EPISODES = 2000
 
 
 def fetch_q():
-    raw = r.get("q_table")
-    return q_from_bytes(raw) if raw else np.zeros(Q_TABLE_SHAPE)
-
+    q = q_from_bytes(r.get(Q_KEY))
+    return q if q is not None else np.zeros(Q_TABLE_SHAPE)
 
 print("Worker started. Collecting experiences...")
 
