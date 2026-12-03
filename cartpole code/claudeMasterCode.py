@@ -1,0 +1,53 @@
+import pickle
+import time
+import numpy as np
+import redis
+from common import Q_TABLE_SHAPE, discretize_state, q_to_bytes, q_from_bytes
+
+r = redis.Redis(host="localhost", port=6379, db=0)
+
+ALPHA = 0.1
+GAMMA = 0.99
+PUBLISH_EVERY_SEC = 1.0
+
+raw = r.get("q_table")
+if raw is None:
+    print("Initializing new Q-table in Redis...")
+    q_table = np.zeros(Q_TABLE_SHAPE)
+    r.set("q_table", q_to_bytes(q_table))
+else:
+    print("Found existing Q-table in Redis.")
+    q_table = q_from_bytes(raw)
+
+print("Master learning loop started. Waiting for experiences from slaves...")
+
+updates = 0
+dirty = False
+last_publish = time.time()
+
+while True:
+    packed = r.blpop("experience_queue", timeout=1)
+
+    if packed:
+        _, data_bytes = packed
+        episode = pickle.loads(data_bytes)  # list of (s, a, r, ns, terminated)
+
+        for state, action, reward, next_state, terminated in episode:
+            s = discretize_state(state)
+            ns = discretize_state(next_state)
+
+            max_future_q = 0.0 if terminated else np.max(q_table[ns])
+            current_q = q_table[s + (action,)]
+            q_table[s + (action,)] = current_q + ALPHA * (
+                reward + GAMMA * max_future_q - current_q
+            )
+            updates += 1
+
+        dirty = True
+
+    # Publish the table at most once per second instead of per transition
+    if dirty and time.time() - last_publish >= PUBLISH_EVERY_SEC:
+        r.set("q_table", q_to_bytes(q_table))
+        dirty = False
+        last_publish = time.time()
+        print(f"Published Q-table ({updates} total updates)")
