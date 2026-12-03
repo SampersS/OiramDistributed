@@ -4,7 +4,7 @@ import numpy as np
 import redis
 from common import Q_TABLE_SHAPE, Q_KEY, discretize_state, q_from_bytes
 
-PI_ONE_IP = "localhost"  # e.g. "192.168.137.218"
+PI_ONE_IP = "192.168.137.155"  # e.g. "192.168.137.218"
 
 r = redis.Redis(host=PI_ONE_IP, port=6379, decode_responses=False)
 env = gym.make("CartPole-v1")
