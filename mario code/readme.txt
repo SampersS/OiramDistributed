@@ -1,0 +1,1 @@
+het bleek onmogelijk te zijn dit op niet x86 hardware uit te voeren, hierdoor gingen we naar simplere games zoals cartpole
