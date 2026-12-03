@@ -1,0 +1,14 @@
+[Unit]
+Description=Slave Control UDP Listener Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/pad/naar/je/project
+ExecStart=/usr/bin/python3 /pad/naar/je/project/aansturing/slaveControl.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

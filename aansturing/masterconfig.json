@@ -1,0 +1,6 @@
+port: 8888
+q-table-name: tabelnaam
+
+pauze bevel: false
+training --of-- slave script
+alles wat hier staat wordt gecopieert, afhankelijk van slave kan het gebruikt worden
