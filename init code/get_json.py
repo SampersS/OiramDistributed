@@ -18,7 +18,7 @@ while True:
         print(f"[RECEIVED] From {addr}: {message}")
 
         # Sla de JSON data op in een bestand
-        filename = "received_data.json"
+        filename = "config.json"
         with open(filename, "w") as f:
             json.dump(message, f, indent=4)
 
