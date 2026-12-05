@@ -2,23 +2,23 @@ gebruikte code files:
 .
 ├── .gitignore
 ├── README.md
-├── aansturing
-│   ├── masterControl.py        <- main voor master
-│   └── slaveControl.py         <- main voor master
-├── cartpole code
-│   ├── claudeMasterCode.py     <- master code: aanmaken qtable, publish qtable, training via experience queue
-│   ├── claudeSlaveCode.py      <- oude slave code, oude locatie slave code
-│   ├── common.py
-│   ├── evaluation.py
+├── ai_code
+│   ├── qlearn_cartpole             <- voor andere games kan je een andere map maken, en oproep config aanpassen, code specifiek voor: qtable shape, gymnasium
+│   │   ├── claudeMasterCode.py     <- master code: aanmaken qtable, publish qtable, training via experience queue
+│   │   ├── common.py               <- ophalen configuratie, methodes om om te gaan met de shape van de q table     
+│   │   └── claudeSlaveCode.py      <- slave code: game spelen voor qlearn, doorsturen van actie resultaten
 │   ├── geminiMasterCode.py
-│   ├── qlearnPlayer.py
+│   ├── init
+│   │   ├── slaveControl.py         <- main voor slave, broadcast van master ontvangen, opstarten van claudeSlaveCode.py, herstarten bij config changes die dat vereisen
+│   │   ├── config.json             <- dynamische configuratie: server ip;port, qkey, game code folder, evaluatie log name, evaluatie time
+│   │   ├── config_template.json    <- not gitignored versie van config, bevat standaard configuratie. als config.json niet bestaat maakt master hem hieruit.
+│   │   └── masterControl.py        <- main voor master, configuratie broadcasts versturen, (op/her)starten van claudeMasterCode.py, periodisch evaluation uitvoeren
 │   ├── readme.txt
-│   └── redis_test.py
-├── init code
-│   ├── claudeSlaveCode.py
-│   ├── common.py
-│   ├── get_json.py
-│   └── push_json.py
+│   ├── redis_test.py
+│   └── testing
+│       ├── evaluation.py           <- evaluatie bestand, wordt periodisch uitgevoerd, checkt kwaliteit van q-table, score bestand bepaald in config.json, gebruik makende van <game>/common.py
+│       └── qlearnPlayer.py         <- visualiseer de gameplay
+├── codeArchitectuur.txt
 ├── initialize.sh
 ├── mario code
 │   ├── libcode.py

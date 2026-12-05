@@ -2,7 +2,7 @@ import json
 import os
 import numpy as np
 
-CONFIG_PATH = "config.json"
+CONFIG_PATH = "init/config.json"
 if os.path.exists(CONFIG_PATH):
     with open(CONFIG_PATH, "r") as f:
         config = json.load(f)
@@ -39,3 +39,18 @@ def q_from_bytes(b):
     if not b or len(b) != Q_NBYTES:
         return None
     return np.frombuffer(b, dtype=Q_DTYPE).reshape(Q_TABLE_SHAPE).copy()
+
+def create_env():
+    return gymnasium.make("MountainCar-v0")
+
+def get_n_actions(env):
+    return env.action_space.n
+
+# Specifiek voor MountainCar: discretiseer continue floats naar discrete buckets
+def discretize_state(observation, bins):
+    # observation = [position, velocity]
+    state_indices = []
+    for i, val in enumerate(observation):
+        scaled = np.digitize(val, bins[i]) - 1
+        state_indices.append(scaled)
+    return tuple(state_indices)
