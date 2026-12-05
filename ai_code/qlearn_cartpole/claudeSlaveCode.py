@@ -2,10 +2,10 @@ import pickle
 import gymnasium as gym
 import numpy as np
 import redis
-from common import MASTER_IP, REDIS_PORT, Q_KEY, Q_TABLE_SHAPE, discretize_state, q_from_bytes
+from common import MASTER_IP, REDIS_PORT, Q_KEY, Q_TABLE_SHAPE, discretize_state, q_from_bytes, create_env
 
 r = redis.Redis(host=MASTER_IP, port=REDIS_PORT, decode_responses=False)
-env = gym.make("CartPole-v1")
+env = create_env()
 
 EPS_START, EPS_MIN, EPS_DECAY_EPISODES = 1.0, 0.05, 2000
 N_EPISODES = 2000

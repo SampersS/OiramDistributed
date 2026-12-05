@@ -19,7 +19,8 @@ gebruikte code files:
 │       ├── evaluation.py           <- evaluatie bestand, wordt periodisch uitgevoerd, checkt kwaliteit van q-table, score bestand bepaald in config.json, gebruik makende van <game>/common.py
 │       └── qlearnPlayer.py         <- visualiseer de gameplay
 ├── codeArchitectuur.txt
-├── initialize.sh
+├── initialize.sh               <- installeert dependencies voor slaves
+├── installService.sh           <- installeert slave code als service voor linux systeem.
 ├── mario code
 │   ├── libcode.py
 │   ├── readme.txt

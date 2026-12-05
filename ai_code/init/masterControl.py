@@ -1,16 +1,21 @@
 import socket
 import json
 import time
+import shutil
+import os
+import subprocess
 
 # Instellingen
 PORT = 50005
 
+# Controleer of config.json al bestaat
+if not os.path.exists("config.json"):
+    shutil.copy("config_template.json", "config.json")
+
 # Jouw configuratie-woordenboek (config)
-payload = {
-    "master_ip": "192.168.137.155",
-    "redis_port": 6379,
-    "q_key": "queue_v3"
-}
+import json
+with open("config.json", "r") as f:
+    payload = json.load(f)
 
 # Converteer naar JSON bytes om te verzenden
 message = json.dumps(payload).encode('utf-8')
@@ -20,6 +25,16 @@ sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
 
 print(f"Master start met broadcasten van config (Poort {PORT})...")
+
+#start 1 thread van dit programma, later kan je dit vervangen door 4 (max threads pi4)
+script_pad = "../" + payload.get("run_folder") + "/claudeMasterCode.py"
+proces = subprocess.Popen(["python", script_pad])
+print(f"Python-proces gestart met PID: {proces.pid}")
+
+#start thread van evaluatie die om de zoveel tijd evalueert
+script_pad = "../testing/evaluation.py"
+proces = subprocess.Popen(["python", script_pad])
+print(f"Python-proces gestart met PID: {proces.pid}")
 
 try:
     while True:

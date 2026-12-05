@@ -2,9 +2,9 @@ import pickle
 import time
 import numpy as np
 import redis
-from common import Q_TABLE_SHAPE, Q_KEY, discretize_state, q_to_bytes, q_from_bytes
+from common import MASTER_IP, REDIS_PORT,Q_TABLE_SHAPE, Q_KEY, q_to_bytes, q_from_bytes
 
-r = redis.Redis(host="localhost", port=6379, db=0)
+r = redis.Redis(host=MASTER_IP, port=REDIS_PORT, db=0)
 
 ALPHA = 0.1
 GAMMA = 0.99
