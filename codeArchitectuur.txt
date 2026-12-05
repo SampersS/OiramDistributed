@@ -1,0 +1,30 @@
+gebruikte code files:
+.
+├── .gitignore
+├── README.md
+├── aansturing
+│   ├── masterControl.py        <- main voor master
+│   └── slaveControl.py         <- main voor master
+├── cartpole code
+│   ├── claudeMasterCode.py     <- master code: aanmaken qtable, publish qtable, training via experience queue
+│   ├── claudeSlaveCode.py      <- oude slave code, oude locatie slave code
+│   ├── common.py
+│   ├── evaluation.py
+│   ├── geminiMasterCode.py
+│   ├── qlearnPlayer.py
+│   ├── readme.txt
+│   └── redis_test.py
+├── init code
+│   ├── claudeSlaveCode.py
+│   ├── common.py
+│   ├── get_json.py
+│   └── push_json.py
+├── initialize.sh
+├── mario code
+│   ├── libcode.py
+│   ├── readme.txt
+│   └── requirements.txt
+├── notes.txt
+├── requirements.txt
+├── samenvatting Q learning.txt
+└── uitlegGymnasium.md
