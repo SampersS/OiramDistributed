@@ -33,12 +33,12 @@ if common_map_pad not in sys.path:
     sys.path.append(common_map_pad)
 
 # Importeer nu ook ENV_NAME uit common zodat deze altijd overeenkomt met de training
-from common import discretize_state, q_from_bytes, Q_TABLE_SHAPE, Q_KEY, ENV_NAME
+from common import discretize_state, q_from_bytes, Q_TABLE_SHAPE, Q_KEY, create_env
 
 r = redis.Redis(host=MASTER_IP, port=REDIS_PORT, decode_responses=False)
 
 # Initialiseer de omgeving dynamisch op basis van common.py i.p.v. hardcoded
-env = gym.make(ENV_NAME)
+env = create_env()
 
 NUM_EVAL_EPISODES = EVAL_EPISODES
 next_execution_time = time.perf_counter()
@@ -87,7 +87,7 @@ while True:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     # Terminal output op 1 lijn
-    print(f"[{timestamp}] Evaluatie ({ENV_NAME}) - Gemiddeld: {mean_score:.2f} | Worst-case: {worst_score} | Max: {max_score}")
+    print(f"[{timestamp}] Evaluatie - Gemiddeld: {mean_score:.2f} | Worst-case: {worst_score} | Max: {max_score}")
 
     # Schrijf de data weg naar het CSV-bestand
     file_exists = os.path.isfile(LOG_FILE)
