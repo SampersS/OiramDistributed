@@ -30,15 +30,19 @@ for _ in range(N_EPISODES):
     total_reward = 0
 
     while not done:
+        state_key = discretize_state(observation)
+
         if np.random.rand() < epsilon:
             action = env.action_space.sample()
         else:
-            action = int(np.argmax(q_table[discretize_state(observation)]))
+            action = int(np.argmax(q_table[state_key]))
 
         next_obs, reward, terminated, truncated, info = env.step(action)
+        next_state_key = discretize_state(next_obs)
 
-        # Only `terminated` is a true terminal state; truncated is a time limit
-        episode_data.append((observation, action, reward, next_obs, terminated))
+        # We sturen nu direct de sleutels mee i.p.v. de ruwe observaties!
+        episode_data.append((state_key, action, reward, next_state_key, terminated))
+        
         total_reward += reward
         observation = next_obs
         done = terminated or truncated

@@ -32,8 +32,9 @@ while True:
         episode = pickle.loads(data_bytes)  # list of (s, a, r, ns, terminated)
 
         for state, action, reward, next_state, terminated in episode:
-            s = discretize_state(state)
-            ns = discretize_state(next_state)
+            # state en next_state zijn al discrete sleutels!
+            s = state
+            ns = next_state
 
             max_future_q = 0.0 if terminated else np.max(q_table[ns])
             current_q = q_table[s + (action,)]
