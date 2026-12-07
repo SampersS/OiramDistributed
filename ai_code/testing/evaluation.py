@@ -23,7 +23,7 @@ MASTER_IP = config.get("master_ip")
 REDIS_PORT = config.get("redis_port")
 Q_KEY = config.get("q_key")
 LOG_FILE = config.get("log_file")
-EVAL_PERIOD_MINUTES = config.get("eval_period_minutes")
+EVAL_PERIOD_SECONDS = config.get("eval_period_seconds")
 EVAL_EPISODES = config.get("eval_episodes")
 RUN_FOLDER = config.get("run_folder")
 
@@ -50,7 +50,7 @@ while True:
         time.sleep(sleep_time)
     else:
         next_execution_time = now
-    next_execution_time += 60*EVAL_PERIOD_MINUTES
+    next_execution_time += EVAL_PERIOD_SECONDS
 
 
     raw = r.get(Q_KEY)

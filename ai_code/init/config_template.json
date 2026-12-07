@@ -4,6 +4,6 @@
   "q_key": "queue_v3",
   "run_folder": "qlearn_cartpole",
   "log_file": "cartpole_eval.csv",
-  "eval_period_minutes": 1,
+  "eval_period_seconds": 5,
   "eval_episodes": 20
 }

@@ -14,7 +14,7 @@ MASTER_IP = config.get("master_ip")
 REDIS_PORT = config.get("redis_port")
 Q_KEY = config.get("q_key")
 LOG_FILE = config.get("log_file")
-EVAL_PERIOD_MINUTES = config.get("eval_period_minutes")
+EVAL_PERIOD_SECONDS = config.get("eval_period_seconds")
 EVAL_EPISODES = config.get("eval_episodes")
 
 STATE_BINS = 10
