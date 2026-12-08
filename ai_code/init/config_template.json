@@ -1,9 +1,9 @@
 {
   "master_ip": "192.168.137.155",
   "redis_port": 6379,
-  "q_key": "queue_v4",
+  "q_key": "queue_v5",
   "run_folder": "qlearn_cartpole",
-  "log_file": "cartpole_eval4.csv",
+  "log_file": "cartpole_eval_longer.csv",
   "eval_period_seconds": 5,
-  "eval_episodes": 40
+  "eval_episodes": 100
 }
