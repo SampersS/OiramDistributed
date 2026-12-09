@@ -30,7 +30,7 @@ if common_map_pad not in sys.path:
 
 # Importeer nu ook ENV_NAME uit common zodat deze altijd overeenkomt met de training
 from common import discretize_state, q_from_bytes, Q_TABLE_SHAPE, create_env
-env = create_env()
+env = gym.make("CartPole-v1", render_mode="human")
 r = redis.Redis(host=MASTER_IP, port=REDIS_PORT, decode_responses=False)
 
 print("Starting evaluation player...")
