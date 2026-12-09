@@ -2,13 +2,31 @@ import time
 import gymnasium as gym
 import numpy as np
 import redis
-from common import discretize_state, q_from_bytes, Q_TABLE_SHAPE, Q_KEY
 
-PI_ONE_IP = "localhost"
-r = redis.Redis(host=PI_ONE_IP, port=6379, decode_responses=False)
+CONFIG_PATH = "../init/config.json"
+if os.path.exists(CONFIG_PATH):
+    with open(CONFIG_PATH, "r") as f:
+        config = json.load(f)
+else:
+    config = {}
 
-# Initialize environment with visualization enabled
-env = gym.make("CartPole-v1", render_mode="human")
+MASTER_IP = config.get("master_ip")
+REDIS_PORT = config.get("redis_port")
+Q_KEY = config.get("q_key")
+LOG_FILE = config.get("log_file")
+EVAL_PERIOD_SECONDS = config.get("eval_period_seconds")
+EVAL_EPISODES = config.get("eval_episodes")
+RUN_FOLDER = config.get("run_folder")
+
+# Voeg deze map toe aan Python's zoekpad (als hij er nog niet tussen staat)
+common_map_pad = "../"+RUN_FOLDER
+if common_map_pad not in sys.path:
+    sys.path.append(common_map_pad)
+
+# Importeer nu ook ENV_NAME uit common zodat deze altijd overeenkomt met de training
+from common import discretize_state, q_from_bytes, Q_TABLE_SHAPE, create_env
+env = create_env()
+r = redis.Redis(host=MASTER_IP, port=REDIS_PORT, decode_responses=False)
 
 print("Starting evaluation player...")
 
